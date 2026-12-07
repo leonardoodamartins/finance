@@ -48,14 +48,21 @@ Tabela `transactions` (valores em centavos). Pessoas: `a` = primeiro perfil, `b`
 | `member` | | quem recebeu | |
 | `from_person` / `to_person` | | | quem pagou / quem recebeu |
 
-Exemplo: R$ 380 pagos em 4× de R$ 95 (ago–nov/2026) pelo perfil `b`, dividido 50/50:
+Exemplo: uma despesa de R$ 380 em 4× de R$ 95 (ago–nov/2026) paga pelo perfil `b`, dividida 50/50:
 
 ```sql
 INSERT INTO transactions (id, type, date, amount_cents, description, category, payer, scope, pool, split, percentage, share_a, share_b) VALUES
- ('magnific-2026-08', 'expense', '2026-08-15', 9500, 'Magnific (1/4)', 'contas', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
- ('magnific-2026-09', 'expense', '2026-09-15', 9500, 'Magnific (2/4)', 'contas', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
- ('magnific-2026-10', 'expense', '2026-10-15', 9500, 'Magnific (3/4)', 'contas', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
- ('magnific-2026-11', 'expense', '2026-11-15', 9500, 'Magnific (4/4)', 'contas', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750);
+ ('curso-2026-08', 'expense', '2026-08-15', 9500, 'Curso (1/4)', 'educacao', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
+ ('curso-2026-09', 'expense', '2026-09-15', 9500, 'Curso (2/4)', 'educacao', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
+ ('curso-2026-10', 'expense', '2026-10-15', 9500, 'Curso (3/4)', 'educacao', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750),
+ ('curso-2026-11', 'expense', '2026-11-15', 9500, 'Curso (4/4)', 'educacao', 'b', 'shared', 'equal', 'equal', 50, 4750, 4750);
+```
+
+Dinheiro recebido de alguém de fora do casal (por exemplo, um reembolso) é uma receita de quem recebeu:
+
+```sql
+INSERT INTO transactions (id, type, date, amount_cents, description, category, member)
+VALUES ('reembolso-2026-12-07', 'income', '2026-12-07', 38000, 'Reembolso de terceiro', 'extra', 'a');
 ```
 
 No painel percentual use `pool='percent', split='custom', percentage=<% do a>` e
