@@ -24,6 +24,7 @@ O código do site pode ser público; os lançamentos ficam no armazenamento loca
 9. Exporte e importe um backup JSON em Ajustes para conferir sua recuperação.
 
 Os passos de saldo assumem um navegador sem outros lançamentos. Use um perfil de navegador de teste.
-Cada navegador/dispositivo possui seus próprios dados; publicar no GitHub não habilita sincronização.
-Os registros do arquivo local anterior não aparecem automaticamente no endereço publicado.
-Para migrar, exporte JSON do aplicativo antigo e importe no novo endereço.
+## Nuvem (opcional)
+Sem nuvem, cada navegador guarda seus próprios dados. Para usar os mesmos dados em todos os aparelhos,
+publique a API em `worker/` (veja `worker/README.md`) e, em Ajustes → Nuvem, informe o endereço e a senha.
+Na primeira conexão de cada aparelho, os lançamentos que já estavam nele são enviados para a nuvem.
