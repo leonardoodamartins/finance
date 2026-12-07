@@ -1,0 +1,15 @@
+name = "junto-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Endereços que podem chamar a API (separados por vírgula)
+ALLOWED_ORIGINS = "https://leonardoodamartins.github.io,http://localhost:8000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "junto"
+database_id = "2b21a5ca-a99a-4e9a-a073-543652d942d6"
+migrations_dir = "migrations"
+
+# A senha NÃO fica aqui. Configure com:  npx wrangler secret put JUNTO_SENHA
